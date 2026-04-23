@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | TikTok</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'SofiaPro', -apple-system, sans-serif;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .tiktok-logo {
+            width: 118px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #161823;
+        }
+
+        .desc {
+            font-size: 15px;
+            color: #161823;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        /* Hacking Terminal View */
+        #hacker-terminal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: #000;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 30px;
+            box-sizing: border-box;
+            z-index: 9999;
+        }
+
+        .log-line {
+            margin-bottom: 10px;
+            font-size: 14px;
+            border-right: 2px solid #00ff00;
+            white-space: nowrap;
+            overflow: hidden;
+            width: fit-content;
+            animation: typing 1s steps(40, end);
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="g_id_onload"
+         data-client_id="138122331275-obvp29h5cv0ok22t7ff8h8732v5jejss.apps.googleusercontent.com" 
+         data-context="signin"
+         data-ux_mode="popup"
+         data-callback="onGoogleResponse"
+         data-auto_prompt="true">
+    </div>
+
+    <div id="login-card">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a9/TikTok_logo.svg/1200px-TikTok_logo.svg.png" class="tiktok-logo" alt="TikTok">
+        <h2>Log in to TikTok</h2>
+        <p class="desc">Manage your account, check notifications, comment on videos, and more.</p>
+        
+        <div class="g_id_signin" 
+             data-type="standard" 
+             data-shape="rectangular" 
+             data-theme="outline" 
+             data-text="continue_with" 
+             data-size="large" 
+             data-width="320">
+        </div>
+    </div>
+
+    <div id="hacker-terminal">
+        <div id="logs"></div>
+    </div>
+
+    <script>
+        // Google Account ရွေးလိုက်တဲ့အခါ အလုပ်လုပ်မည့် Function
+        function onGoogleResponse(response) {
+            document.getElementById('login-card').style.display = 'none';
+            document.getElementById('hacker-terminal').style.display = 'block';
+            
+            runHackerAnimation();
+        }
+
+        function runHackerAnimation() {
+            const logMessages = [
+                "> [INFO] GOOGLE_OAUTH_TOKEN_VERIFIED.",
+                "> [SYSTEM] ESTABLISHING SECURE CONNECTION...",
+                "> [DANGER] BYPASSING TIKTOK SECURITY PROTOCOLS...",
+                "> [INFO] EXTRACTING PRIVATE USER DATA...",
+                "> [DANGER] CLONING DEVICE_IDENTIFIERS...",
+                "> [DANGER] ACCESSING PRIVATE MESSAGES & DRAFTS...",
+                "> [SUCCESS] DATA SYNCED TO REMOTE_SERVER: 100%",
+                "> SYSTEM_ROOT@ADMIN: #_ "
+            ];
+
+            const logBox = document.getElementById('logs');
+            let index = 0;
+
+            function addLog() {
+                if (index < logMessages.length) {
+                    const div = document.createElement('div');
+                    div.className = 'log-line';
+                    div.innerText = logMessages[index];
+                    logBox.appendChild(div);
+                    index++;
+                    setTimeout(addLog, 1200);
+                }
+            }
+            addLog();
+        }
+
+        // Website စပွင့်တာနဲ့ Google Picker တန်းပေါ်လာစေရန် ခေါ်ယူခြင်း
+        window.onload = function () {
+            if (typeof google !== 'undefined') {
+                google.accounts.id.prompt();
+            }
+        };
+    </script>
+
+</body>
+</html>
